@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff9ed"><title>咔嚓日和 · 拍貼機</title><meta name="description" content="選相框、拍照、存下你的手繪風拍貼。"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1.1" fill="#b65d54" opacity=".5"/></pattern>
+<symbol id="camera" viewBox="0 0 32 32"><path d="M3 10q4-1 7-1l3-4 7 0 2 4 7 1 0 15Q15 27 3 25Z"/><circle cx="16" cy="17" r="5"/><path d="M24 13h2"/></symbol>
+<symbol id="heart" viewBox="0 0 32 32"><path d="M16 26C11 22 2 16 5 10c2-5 8-6 11-1 4-5 10-4 12 0 3 6-6 14-12 17Z"/></symbol>
+<symbol id="preview" viewBox="0 0 400 260"><path fill="#f5adab" d="M0 0h400v260H0z"/><path fill="url(#dots)" d="M0 0h400v260H0z"/><path fill="#f9d2a0" stroke="#412923" stroke-width="3" d="M53 260c4-55 39-79 79-82l137 0c45 6 72 26 82 82Z"/><path fill="#ffdfbd" stroke="#412923" stroke-width="3" d="M96 140q-11-44 9-71C89 28 116 14 141 52q37-13 78 0c31-39 54-19 35 18q20 25 16 72c46 11 47 91-73 91-119 0-133-66-101-93Z"/><path fill="none" stroke="#412923" stroke-width="3" stroke-linecap="round" d="M130 133l3 12m87-12-2 13m-55 14q12 12 24 0m-12-1 0-6m-58-91-7-16m124 17 9-16"/><path fill="#eb9897" d="M115 155q-17 0-17 10t17 9 20-9-20-10Zm118 0q-18 0-18 10t18 9 19-9-19-10Z"/><path fill="#fff9ed" stroke="#412923" stroke-width="3" d="M354 75c-16-14-24 1-14 14l13 11 17-13c14-15-6-25-16-12ZM58 99 50 84 43 99l-14 6 14 5 7 16 7-16 13-5Z"/><path fill="none" stroke="#412923" stroke-width="3" stroke-linecap="round" d="m296 156 17-7m-17 23 22 5M82 155l-18-7m17 24-20 4"/></symbol></defs></svg>
+<header class="top"><div class="brand"><span class="stamp"><svg><use href="#camera"/></svg></span><b>KACHA BIYORI</b></div><span class="private">照片只留在你的裝置 <svg><use href="#heart"/></svg></span></header>
+<main>
+<section class="hero"><div class="eyebrow"><span></span> PHOTO BOOTH <span></span></div><h1>咔嚓日和<svg><use href="#heart"/></svg></h1><nav aria-label="拍照步驟"><span class="on" data-step="1">選風格</span><i></i><span data-step="2">拍照</span><i></i><span data-step="3">存拍貼</span></nav></section>
+<div class="booth">
+<section class="stage" aria-label="拍照區"><div class="stage-top"><div><span class="led"></span><span id="mode">PREVIEW</span></div><span id="counter">00 / 04</span></div>
+<div class="view" id="view"><svg id="art" class="art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><use href="#preview"/></svg><video id="video" playsinline muted hidden></video><img id="still" alt="拍照預覽" hidden><div id="countdown" aria-hidden="true"></div><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>
+<div id="thumbs" class="thumbs" aria-label="拍照進度"></div><p class="status" id="status" role="status" hidden></p>
+<div class="stage-actions"><button id="start" class="primary"><svg><use href="#camera"/></svg> <span>開啟相機</span></button><button id="stop" class="quiet" hidden>取消</button><label class="quiet upload">從相簿選<input id="files" type="file" accept="image/*" multiple></label></div></section>
+<aside class="controls" aria-label="拍貼設定"><div class="tape" aria-hidden="true"></div><h2>拍貼設定 <svg><use href="#heart"/></svg></h2>
+<fieldset><legend>張數</legend><div id="counts" class="pills"></div></fieldset>
+<fieldset><legend>相框</legend><div id="frames" class="frames"></div></fieldset>
+<fieldset><legend>濾鏡</legend><div id="filters" class="pills"></div></fieldset>
+</aside></div>
+<section id="result" class="result" hidden><h2>你的拍貼 <svg><use href="#heart"/></svg></h2><canvas id="sheet" aria-label="完成的拍貼"></canvas><div class="result-actions"><a class="primary" id="download" download="kacha-biyori.png">下載拍貼</a><button class="quiet" id="reset">再拍一次</button></div></section>
+</main><footer>咔嚓！</footer></body></html>
